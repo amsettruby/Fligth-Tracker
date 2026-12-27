@@ -1,11 +1,15 @@
-import express from 'express';
-import router from './main.mjs';
+import express from "express";
+import router from "./main.mjs";
+import { Colors, ConsoleConfig, ConsoleLogger } from "@fluxbot/better-console";
+
+const config = new ConsoleConfig();
+const log = new ConsoleLogger(config);
 
 const app = express();
-app.use(router);
 const port = process.env.PORT || 3000;
 
+app.use(router);
 
 app.listen(port, () => {
-    console.log(`Server running on port ${port}...`);
-})
+  log.custom("API", Colors.Green, "Running...");
+});
