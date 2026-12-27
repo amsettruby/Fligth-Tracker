@@ -106,4 +106,168 @@ async function fetchAirportDetails(code) {
   }
 }
 
-export { fetchFlights, fetchFlightDetails, fetchAirports, fetchAirportDetails };
+async function fetchAirportFlights(code) {
+  try {
+    const airport = await frApi.getAirportDetails(code);
+
+    const {
+      airport: {
+        pluginData: { schedule },
+      },
+    } = airport;
+
+    let arrivalsData = [];
+    let departuresData = [];
+
+    for (let i = 0; i < schedule.arrivals.data.length; i++) {
+      const parsedDataDetails = {
+        flight: {
+          identification: schedule.arrivals.data[i].flight.identification.id,
+          row: schedule.arrivals.data[i].flight.identification.row,
+          number:
+            schedule.arrivals.data[i].flight.identification.number.default,
+          callsign: schedule.arrivals.data[i].flight.callsign,
+          status: {
+            live: schedule.arrivals.data[i].flight.status.live,
+            text: schedule.arrivals.data[i].flight.status.text,
+            type: schedule.arrivals.data[i].flight.status.generic.status.type,
+            diverted:
+              schedule.arrivals.data[i].flight.status.generic.status.diverted,
+            eventTime: {
+              utc: schedule.arrivals.data[i].flight.status.generic.eventTime
+                .utc,
+              local:
+                schedule.arrivals.data[i].flight.status.generic.eventTime.local,
+            },
+          },
+          aircraft: {
+            model: {
+              code:
+                schedule.arrivals.data[i].flight.aircraft?.model?.code ??
+                "Unknown",
+              text:
+                schedule.arrivals.data[i].flight.aircraft?.model?.text ??
+                "Unknown",
+            },
+            registration:
+              schedule.arrivals.data[i].flight.aircraft?.registration ??
+              "Unknown",
+            airline: {
+              name: schedule.arrivals.data[i].flight.airline?.name ?? "N/A",
+              code: {
+                iata:
+                  schedule.arrivals.data[i].flight.airline?.code?.iata ?? "N/A",
+                icao:
+                  schedule.arrivals.data[i].flight.airline?.code?.icao ?? "N/A",
+              },
+            },
+            origin: {
+              code: {
+                iata:
+                  schedule.arrivals.data[i].flight.airport.origin?.code?.iata ??
+                  "N/A",
+                icao:
+                  schedule.arrivals.data[i].flight.airport.origin?.code?.icao ??
+                  "N/A",
+              },
+              name:
+                schedule.arrivals.data[i].flight.airport.origin?.name ?? "N/A",
+            },
+          },
+        },
+      };
+      arrivalsData.push(parsedDataDetails);
+    }
+
+    for (let i = 0; i < schedule.departures.data.length; i++) {
+      const parsedDataDetails = {
+        flight: {
+          identification: schedule.departures.data[i].flight.identification.id,
+          row: schedule.departures.data[i].flight.identification.row,
+          number:
+            schedule.departures.data[i].flight.identification.number.default,
+          callsign: schedule.departures.data[i].flight.callsign,
+          status: {
+            live: schedule.departures.data[i].flight.status.live,
+            text: schedule.departures.data[i].flight.status.text,
+            type: schedule.departures.data[i].flight.status.generic.status.type,
+            diverted:
+              schedule.departures.data[i].flight.status.generic.status.diverted,
+            eventTime: {
+              utc: schedule.departures.data[i].flight.status.generic.eventTime
+                .utc,
+              local:
+                schedule.departures.data[i].flight.status.generic.eventTime
+                  .local,
+            },
+          },
+          aircraft: {
+            model: {
+              code:
+                schedule.departures.data[i].flight.aircraft?.model?.code ??
+                "Unknown",
+              text:
+                schedule.departures.data[i].flight.aircraft?.model?.text ??
+                "Unknown",
+            },
+            registration:
+              schedule.departures.data[i].flight.aircraft?.registration ??
+              "Unknown",
+            airline: {
+              name: schedule.departures.data[i].flight.airline?.name ?? "N/A",
+              code: {
+                iata:
+                  schedule.departures.data[i].flight.airline?.code?.iata ??
+                  "N/A",
+                icao:
+                  schedule.departures.data[i].flight.airline?.code?.icao ??
+                  "N/A",
+              },
+            },
+            origin: {
+              code: {
+                iata:
+                  schedule.departures.data[i].flight.airport.origin?.code
+                    ?.iata ?? "N/A",
+                icao:
+                  schedule.departures.data[i].flight.airport.origin?.code
+                    ?.icao ?? "N/A",
+              },
+              name:
+                schedule.departures.data[i].flight.airport.origin?.name ??
+                "N/A",
+            },
+          },
+        },
+      };
+      departuresData.push(parsedDataDetails);
+    }
+
+    const flights = {
+      arrivals: {
+        item: schedule.arrivals?.item,
+        page: schedule.arrivals?.page,
+        timestamp: schedule.arrivals.timestamp,
+        data: arrivalsData,
+      },
+      departures: {
+        item: schedule.departures?.item,
+        page: schedule.departures?.page,
+        timestamp: schedule.departures.timestamp,
+        data: departuresData,
+      },
+    };
+
+    return flights;
+  } catch (e) {
+    return e.message;
+  }
+}
+
+export {
+  fetchFlights,
+  fetchFlightDetails,
+  fetchAirports,
+  fetchAirportDetails,
+  fetchAirportFlights,
+};
