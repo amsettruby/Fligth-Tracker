@@ -1,7 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { Buffer } from "node:buffer";
 import db from "../config/db.mjs";
-import { log } from "node:console";
 
 async function checkApiKey(req, res, next) {
   const apikey = req.headers["fr-api-key"];
