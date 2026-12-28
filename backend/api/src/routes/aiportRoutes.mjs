@@ -1,5 +1,4 @@
 import { Router } from "express";
-import frApi from "../config/flightradar.mjs";
 import {
   fetchAirports,
   fetchAirportDetails,
