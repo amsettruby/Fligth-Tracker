@@ -288,6 +288,11 @@ async function fetchCountryAirports(country) {
   return airports;
 }
 
+async function fetchDisruptions() {
+  const data = await frApi.getAirportDisruptions()
+  return data;
+}
+
 export {
   fetchFlights,
   fetchFlightDetails,
@@ -295,4 +300,5 @@ export {
   fetchAirportDetails,
   fetchAirportFlights,
   fetchCountryAirports,
+  fetchDisruptions
 };
