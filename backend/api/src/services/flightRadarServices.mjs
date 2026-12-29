@@ -267,17 +267,24 @@ async function fetchAirportFlights(code) {
 }
 
 async function fetchCountryAirports(country) {
-  const formatedCountry = country.toString().trim().toUpperCase().replaceAll(" ", "_");
+  const formatedCountry = country
+    .toString()
+    .trim()
+    .toUpperCase()
+    .replaceAll(" ", "_");
   let countries = [];
 
-  for (const [name] of Object.entries(Countries)) {
-    countries.push({ slug: name });
+  for (const [name, slug] of Object.entries(Countries)) {
+    countries.push({ name: name, slug: slug });
   }
-
-  const foundCountry = countries.find((c) => c.slug === formatedCountry);
+  const foundCountry = countries.find(
+    (c) =>
+      c.name === formatedCountry ||
+      c.slug === formatedCountry.toLowerCase().replaceAll("_", "-"),
+  );
   if (!foundCountry) return false;
 
-  const airports = await frApi.getAirports(Countries[`${foundCountry.slug}`]);
+  const airports = await frApi.getAirports(Countries[`${foundCountry.name}`]);
   return airports;
 }
 
