@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { fetchDisruptions } from "../services/flightRadarServices.mjs";
+
 const router = Router();
 
 router.get("/api/disruptions", async (req, res) => {
