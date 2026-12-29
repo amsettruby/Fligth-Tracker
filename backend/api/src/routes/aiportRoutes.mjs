@@ -3,6 +3,7 @@ import {
   fetchAirports,
   fetchAirportDetails,
   fetchAirportFlights,
+  fetchCountryAirports,
 } from "../services/flightRadarServices.mjs";
 
 const router = Router();
@@ -17,7 +18,16 @@ router.get("/api/airports", async (req, res) => {
     .json(airports);
 });
 
-router.get("/api/airports/country/:country", async (req, res) => {});
+router.get("/api/airports/country/:country", async (req, res) => {
+  const { country } = req.params;
+  const countryAirports = await fetchCountryAirports(country);
+
+  if (!countryAirports) {
+    res.status(400).json({ message: "Pays introuvable dans la base" });
+    return;
+  }
+  res.status(200).json(countryAirports);
+});
 
 router.get("/api/airports/:code", async (req, res) => {
   const { code } = req.params;
@@ -62,9 +72,12 @@ router.get("/api/airports/:code/flights", async (req, res) => {
       })
       .json(data);
   } else {
-    res.status(400).set({
-    'content-type': 'application/json'
-  }).json({message: "An error occured. Check the icao code"});
+    res
+      .status(400)
+      .set({
+        "content-type": "application/json",
+      })
+      .json({ message: "An error occured. Check the icao code" });
   }
 });
 

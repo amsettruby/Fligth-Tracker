@@ -1,3 +1,4 @@
+import { Countries } from "flightradarapi";
 import frApi from "../config/flightradar.mjs";
 
 async function fetchFlights() {
@@ -64,6 +65,7 @@ async function fetchFlightDetails(flight) {
           departure: flightDetails.time?.estimated?.departure ?? "Unknown",
           arrival: flightDetails.time?.estimated?.arrival ?? "Unknown",
         },
+        trail: flightDetails?.trail,
       },
     },
   };
@@ -264,10 +266,26 @@ async function fetchAirportFlights(code) {
   }
 }
 
+async function fetchCountryAirports(country) {
+  const formatedCountry = country.toString().trim().toUpperCase().replaceAll(" ", "_");
+  let countries = [];
+
+  for (const [name] of Object.entries(Countries)) {
+    countries.push({ slug: name });
+  }
+
+  const foundCountry = countries.find((c) => c.slug === formatedCountry);
+  if (!foundCountry) return false;
+
+  const airports = await frApi.getAirports(Countries[`${foundCountry.slug}`]);
+  return airports;
+}
+
 export {
   fetchFlights,
   fetchFlightDetails,
   fetchAirports,
   fetchAirportDetails,
   fetchAirportFlights,
+  fetchCountryAirports,
 };
