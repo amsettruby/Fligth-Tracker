@@ -1,17 +1,19 @@
 import { createConnection } from "mysql2/promise";
 import { log } from "./logger.mjs";
 
-let db;
-try {
-  db = await createConnection({
-    host: "localhost",
-    user: "root",
-    database: "frapi",
-  });
+const dbConnect = async () => {
+  try {
+    const db = await createConnection({
+      host: "localhost",
+      user: "root",
+      database: "frapi",
+    });
 
-  log.database("Connected...");
-} catch (e) {
-  log.error(e.message);
-}
+    log.database("Connected...");
+    return db;
+  } catch (error) {
+    log.error(error.message);
+  }
+};
 
-export default db;
+export default dbConnect;
