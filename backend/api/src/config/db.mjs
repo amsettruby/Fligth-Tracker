@@ -1,8 +1,5 @@
 import { createConnection } from "mysql2/promise";
-import { ConsoleConfig, ConsoleLogger } from "@fluxbot/better-console";
-
-const config = new ConsoleConfig();
-const log = new ConsoleLogger(config);
+import { log } from "./logger.mjs";
 
 let db;
 try {
