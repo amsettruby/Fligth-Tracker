@@ -1,5 +1,5 @@
-import { createConnection } from "mysql2/promise";
 import { log } from "./logger.mjs";
+import { createConnection } from "mysql2/promise";
 
 const dbConnect = async () => {
   try {
