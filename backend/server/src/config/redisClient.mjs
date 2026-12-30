@@ -33,6 +33,5 @@ export async function connectRedisClient() {
 export async function closeRedisConnection() {
     if(redisClient.isOpen) {
         await redisClient.quit()
-        log.custom('Redis', Colors.Red, 'Connection closed...')
     }
 }

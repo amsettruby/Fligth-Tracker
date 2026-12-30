@@ -11,7 +11,7 @@ const port = process.env.SERVER_PORT;
 await connectRedisClient();
 
 server.listen(port, () => {
-  log.custom("SERVER", Colors.Green, "Running");
+  log.custom("Server", Colors.Green, "Running");
 });
 
 process.on('SIGINT', async () => {
